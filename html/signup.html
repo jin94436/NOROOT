@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 | 노릇노릇 NOROOT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="login">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  회원가입</p>
+      <h1>회원가입</h1>
+      <p class="page-title__desc">노릇노릇 회원이 되어 예약 주문과 적립 혜택을 받아보세요</p>
+    </section>
+
+    <section class="join">
+      <form class="join__form" id="joinForm" novalidate>
+        <ol class="join-steps" id="joinSteps" aria-label="가입 단계">
+          <li class="is-current">01 약관 동의</li>
+          <li>02 정보 입력</li>
+          <li>03 가입 완료</li>
+        </ol>
+
+        <fieldset class="join-block">
+          <legend class="join-block__title">약관 동의</legend>
+          <div class="terms-box" id="termsBox">
+            <div class="terms-box__all">
+              <label class="check">
+                <input type="checkbox" id="agreeAll">
+                <span class="check__box" aria-hidden="true"></span>
+                <span>전체 동의합니다</span>
+              </label>
+            </div>
+            <ul class="terms-box__list">
+              <li>
+                <label class="check"><input type="checkbox" data-term required><span class="check__box" aria-hidden="true"></span><span>[필수] 이용약관 동의</span></label>
+                <a href="terms.html" target="_blank" rel="noopener">보기</a>
+              </li>
+              <li>
+                <label class="check"><input type="checkbox" data-term required><span class="check__box" aria-hidden="true"></span><span>[필수] 개인정보 수집 및 이용 동의</span></label>
+                <a href="privacy.html" target="_blank" rel="noopener">보기</a>
+              </li>
+              <li>
+                <label class="check"><input type="checkbox" data-term id="agreeMarketing"><span class="check__box" aria-hidden="true"></span><span>[선택] 마케팅 정보 수신 동의 (이벤트·쿠폰 알림)</span></label>
+                <a href="privacy.html#marketing" target="_blank" rel="noopener">보기</a>
+              </li>
+            </ul>
+          </div>
+          <p class="form-error" id="termsError" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="join-block join-block--info">
+          <legend class="join-block__title">회원 정보</legend>
+
+          <div class="field">
+            <label class="field__label" for="jName">이름<span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="jName" placeholder="이름을 입력해 주세요" autocomplete="name" maxlength="20">
+            <p class="field__msg"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="jEmail">이메일<span class="req" aria-hidden="true">*</span></label>
+            <div class="field__row">
+              <input class="input" id="jEmail" type="email" placeholder="example@noroot.kr" autocomplete="email">
+              <button type="button" class="btn btn--primary btn--side" id="checkEmail">중복 확인</button>
+            </div>
+            <p class="field__msg" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="jPw">비밀번호<span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="jPw" type="password" placeholder="영문, 숫자, 특수문자 포함 8~20자" autocomplete="new-password" maxlength="20">
+            <p class="field__msg"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="jPw2">비밀번호 확인<span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="jPw2" type="password" placeholder="비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="20">
+            <p class="field__msg"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="jPhone">휴대폰 번호<span class="req" aria-hidden="true">*</span></label>
+            <div class="field__row">
+              <input class="input" id="jPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
+              <button type="button" class="btn btn--primary btn--side" id="sendCode">인증번호 받기</button>
+            </div>
+            <p class="field__msg" aria-live="polite"></p>
+          </div>
+
+          <div class="field" id="codeField" hidden>
+            <label class="field__label" for="jCode">인증번호<span class="req" aria-hidden="true">*</span></label>
+            <div class="field__row">
+              <div class="input-timer">
+                <input class="input input--code" id="jCode" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="one-time-code">
+                <span class="input-timer__time" id="codeTimer" aria-live="off"></span>
+              </div>
+              <button type="button" class="btn btn--primary btn--side" id="verifyCode">확인</button>
+            </div>
+            <p class="field__msg" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="jBirth">생년월일 (선택)</label>
+            <input class="input" id="jBirth" inputmode="numeric" placeholder="YYYY.MM.DD · 생일 쿠폰을 보내드려요" maxlength="10" autocomplete="bday">
+            <p class="field__msg"></p>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn--primary btn--block">가입하기</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/signup.js"></script>
+</body>
+</html>

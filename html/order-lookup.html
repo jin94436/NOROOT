@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문조회 | 노릇노릇 NOROOT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="lookup">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  주문조회</p>
+      <h1>주문조회</h1>
+      <p class="page-title__desc">예약 번호로 주문 내역과 픽업 상태를 확인하세요</p>
+    </section>
+
+    <section class="lookup">
+      <div class="lookup__card">
+        <div class="lookup__tabs" role="tablist" aria-label="조회 방법">
+          <button type="button" role="tab" id="tabMember" aria-selected="false" aria-controls="panelMember">회원 주문조회</button>
+          <button type="button" role="tab" id="tabGuest" aria-selected="true" aria-controls="panelGuest" class="is-active">비회원 주문조회</button>
+        </div>
+
+        <form class="lookup__body" id="panelGuest" role="tabpanel" aria-labelledby="tabGuest" novalidate>
+          <div class="field">
+            <label class="field__label" for="lName">주문자명</label>
+            <input class="input" id="lName" placeholder="예약하신 분의 이름" autocomplete="name">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="lNo">예약 번호</label>
+            <input class="input" id="lNo" placeholder="NR-00000000-0000" autocapitalize="characters">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="lPhone">휴대폰 번호</label>
+            <input class="input" id="lPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
+            <p class="field__msg"></p>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">조회하기</button>
+          <p class="lookup__hint">예약 번호는 예약 완료 문자에서 확인할 수 있어요.</p>
+        </form>
+
+        <div class="lookup__body" id="panelMember" role="tabpanel" aria-labelledby="tabMember" hidden></div>
+      </div>
+
+      <div id="lookupResult" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/order-lookup.js"></script>
+</body>
+</html>

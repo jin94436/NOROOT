@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장바구니 | 노릇노릇 NOROOT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="cart">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  장바구니</p>
+      <h1>장바구니</h1>
+      <p class="page-title__desc">담아두신 상품을 확인하고 예약 주문을 진행하세요</p>
+    </section>
+
+    <!-- 상품이 있을 때 -->
+    <section class="cart" id="cartFull" hidden>
+      <div class="cart__list">
+        <div class="cart__head">
+          <label class="check">
+            <input type="checkbox" id="checkAll">
+            <span class="check__box" aria-hidden="true"></span>
+            <b id="checkAllLabel">전체 선택 (0/0)</b>
+          </label>
+          <button type="button" class="cart__del" id="deleteChecked">선택 삭제</button>
+        </div>
+        <ul id="cartItems"></ul>
+        <p class="cart__note">· 장바구니 상품은 이 브라우저에 보관돼요.&nbsp; · 케이크와 대량 주문은 픽업 3일 전까지 예약해 주세요.</p>
+      </div>
+
+      <aside class="summary summary--cart" aria-label="결제 예정 금액">
+        <h2 class="summary__title">결제 예정 금액</h2>
+        <div class="summary__line"><span>상품 금액</span><b id="sumOrig">0원</b></div>
+        <div class="summary__line"><span>할인 금액</span><b class="is-sale" id="sumDiscount">0원</b></div>
+        <div class="summary__line"><span>결제 방법</span><b>매장 픽업 시 결제</b></div>
+        <hr>
+        <div class="summary__total"><span>총 결제 예정 금액</span><strong id="sumPay">0원</strong></div>
+        <button type="button" class="btn btn--primary btn--block" id="reserveChecked">선택 상품 예약하기</button>
+        <a href="menu.html" class="btn btn--outline btn--block">쇼핑 계속하기</a>
+      </aside>
+    </section>
+
+    <!-- 비어 있을 때 -->
+    <section id="cartEmpty" hidden>
+      <div class="empty">
+        <div class="empty__icon" aria-hidden="true">0</div>
+        <p class="empty__title">장바구니가 비어 있어요</p>
+        <p class="empty__desc">마음에 드는 빵을 담아두면<br>원하는 시간에 예약 주문할 수 있어요.</p>
+        <div class="btn-group"><a href="menu.html" class="btn btn--primary">메뉴 보러 가기</a></div>
+      </div>
+      <div class="popular">
+        <h2 class="title-28">이번 주 인기 메뉴</h2>
+        <div class="product-grid" id="popular"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/cart.js"></script>
+</body>
+</html>

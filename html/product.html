@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상품 상세 | 노릇노릇 NOROOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="menu">
+  <div id="siteHeader"></div>
+
+  <!-- 상품 정보는 주소의 ?id= 값으로 js/pages/product.js 가 채웁니다 -->
+  <main id="pd">
+    <nav class="crumbs" aria-label="현재 위치" id="crumbs"></nav>
+
+    <section class="pd-main">
+      <div class="pd-gallery">
+        <div class="pd-gallery__main" id="pdMainImg"></div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+
+      <div class="pd-info">
+        <div class="pd-badges" id="pdBadges"></div>
+        <div class="pd-head">
+          <h1 id="pdName"></h1>
+          <p id="pdDesc"></p>
+        </div>
+        <p class="pd-price" id="pdPrice"></p>
+        <dl class="spec" id="pdSpec"></dl>
+        <div class="qty-box">
+          <div class="stepper" id="stepper">
+            <button type="button" data-step="-1" aria-label="수량 빼기">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" data-step="1" aria-label="수량 더하기">+</button>
+          </div>
+          <p class="qty-total"><span>총 상품 금액</span><strong id="qtyTotal">0원</strong></p>
+        </div>
+        <div class="pd-actions">
+          <button type="button" class="btn btn--outline" id="addCart">장바구니 담기</button>
+          <a href="reservation.html" class="btn btn--primary" id="reserveNow">예약 주문하기</a>
+        </div>
+        <p class="pd-note">· 케이크와 20개 이상 대량 주문은 픽업 3일 전까지 예약해 주세요.</p>
+      </div>
+    </section>
+
+    <div class="detail-tabs" role="tablist" aria-label="상품 정보">
+      <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="detail">상세 정보</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="nutrition">영양 · 알레르기 정보</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="review">리뷰 (24)</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pickup">픽업 · 보관 안내</button>
+    </div>
+
+    <section class="detail-panel detail-content" data-panel="detail" id="pdDetail"></section>
+
+    <section class="detail-panel info-panel" data-panel="nutrition" hidden>
+      <div class="notice-box">
+        <h2>영양 · 알레르기 정보</h2>
+        <dl class="spec" id="pdAllergy"></dl>
+        <p class="pd-note">· 같은 공간에서 밀, 우유, 계란, 대두, 견과류를 사용한 제품을 함께 만들고 있어요.</p>
+      </div>
+    </section>
+
+    <section class="detail-panel info-panel" data-panel="review" hidden>
+      <ul class="reviews" id="pdReviews"></ul>
+    </section>
+
+    <section class="detail-panel info-panel" data-panel="pickup" hidden>
+      <div class="notice-box">
+        <h2>픽업 · 보관 안내</h2>
+        <ul>
+          <li>· 예약 주문은 원하는 매장과 시간을 선택해 픽업할 수 있어요.</li>
+          <li>· 케이크와 20개 이상 대량 주문은 픽업 3일 전까지 예약해 주세요.</li>
+          <li>· 픽업 시간이 지나고 1시간 안에 방문하지 않으면 예약이 자동 취소될 수 있어요.</li>
+          <li id="pdStorage"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Related -->
+    <section class="related">
+      <div class="section-head">
+        <h2 class="title-32">함께 보면 좋은 메뉴</h2>
+        <a href="menu.html" class="link-more">전체 메뉴 보기&nbsp; →</a>
+      </div>
+      <div class="product-grid" id="related"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/product.js"></script>
+</body>
+</html>

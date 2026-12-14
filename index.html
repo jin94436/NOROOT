@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노릇노릇 NOROOT | 매일 아침, 갓 구운 빵의 온기를 전합니다</title>
+  <meta name="description" content="48시간 천천히 발효한 반죽으로 새벽마다 직접 굽는 동네 빵집, 노릇노릇.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-nav="home">
+  <div id="siteHeader"></div>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="hero__slides">
+        <div class="hero__slide is-active" style="background-image:url('images/화덕속_깜빠뉴.png')" role="img" aria-label="화덕 속에서 구워지는 깜빠뉴"></div>
+        <div class="hero__slide" style="background-image:url('images/베이커_빵꺼내기.png')" role="img" aria-label="화덕에서 빵을 꺼내는 베이커"></div>
+      </div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__text">
+        <p class="eyebrow eyebrow--light">ARTISAN BAKERY · SINCE 2014</p>
+        <h1 class="hero__title">매일 아침,<br>갓 구운 빵의 온기를<br>전합니다</h1>
+        <p class="hero__desc">48시간 천천히 발효한 반죽으로 새벽마다 직접 굽습니다.<br>좋은 재료와 정직한 시간이 만든 동네 빵집의 맛을 만나보세요.</p>
+        <div class="hero__btns">
+          <a href="html/menu.html" class="btn btn--light">오늘의 빵 보기</a>
+          <a href="html/stores.html" class="btn btn--outline-light">매장 찾기</a>
+        </div>
+      </div>
+
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="슬라이드 선택"></div>
+      <p class="hero__counter"><b id="heroCurrent">01</b><span>/</span><span id="heroTotal">02</span></p>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="about__img">
+        <img src="images/베이커_반죽넣기.png" alt="화덕에 반죽을 넣는 베이커">
+      </div>
+      <div class="about__text">
+        <p class="eyebrow">OUR STORY</p>
+        <h2 class="title-44">천천히, 정직하게<br>굽는 빵</h2>
+        <div class="about__desc">
+          <p>노릇노릇은 작은 골목에서 시작했습니다. 첨가물 없이 밀가루, 물, 소금, 천연 효모만으로 반죽하고, 서두르지 않고 충분히 기다립니다.</p>
+          <p>그날 구운 빵은 그날 모두 판매하는 것을 원칙으로, 매일 가장 신선한 빵만 진열대에 올립니다.</p>
+        </div>
+        <ul class="stats">
+          <li><strong>48h</strong><span>저온 숙성 발효</span></li>
+          <li><strong>100%</strong><span>국산 밀 사용</span></li>
+          <li><strong>AM 7</strong><span>첫 빵 나오는 시간</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Signature Menu ===== -->
+    <section class="signature" id="menu">
+      <div class="section-title section-title--center">
+        <p class="eyebrow">BEST MENU</p>
+        <h2 class="title-44">이번 주 인기 메뉴</h2>
+        <p class="section-desc">매일 새벽 굽는 노릇노릇의 대표 빵들을 소개합니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="메뉴 카테고리">
+        <button type="button" class="tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" class="tab" data-filter="bread" role="tab" aria-selected="false">식빵</button>
+        <button type="button" class="tab" data-filter="pastry" role="tab" aria-selected="false">페이스트리</button>
+        <button type="button" class="tab" data-filter="cake" role="tab" aria-selected="false">케이크</button>
+        <button type="button" class="tab" data-filter="baked" role="tab" aria-selected="false">구움과자</button>
+      </div>
+
+      <!-- data-featured: '전체' 탭에 노출 / data-category: 탭 필터 -->
+      <div class="product-grid" id="productGrid">
+        <a href="html/product.html?id=milk-bread" class="product" data-category="bread" data-featured>
+          <div class="product__img"><img src="images/우유식빵.png" alt="우유 식빵"></div>
+          <span class="badge">BEST</span>
+          <div class="product__info">
+            <h3 class="product__name">우유 식빵</h3>
+            <p class="product__desc">국산 우유로 촉촉하게 구운 결이 살아있는 식빵</p>
+            <p class="product__price"><b>6,500원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=croissant" class="product" data-category="pastry" data-featured>
+          <div class="product__img"><img src="images/버터크루아상_도마.png" alt="버터 크루아상"></div>
+          <span class="badge">BEST</span>
+          <div class="product__info">
+            <h3 class="product__name">버터 크루아상</h3>
+            <p class="product__desc">프랑스산 버터를 27겹 접어 바삭하게</p>
+            <p class="product__price"><b>4,200원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=salt-bread" class="product" data-category="pastry" data-featured>
+          <div class="product__img"><img src="images/소금빵_도마.png" alt="소금빵"></div>
+          <span class="badge">NEW</span>
+          <div class="product__info">
+            <h3 class="product__name">소금빵</h3>
+            <p class="product__desc">겉은 바삭, 속은 버터 향 가득한 스테디셀러</p>
+            <p class="product__price"><b>3,000원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=basque-cheesecake" class="product" data-category="cake" data-featured>
+          <div class="product__img"><img src="images/바스크치즈케이크.png" alt="바스크 치즈케이크"></div>
+          <span class="badge">SALE</span>
+          <div class="product__info">
+            <h3 class="product__name">바스크 치즈케이크</h3>
+            <p class="product__desc">진하고 꾸덕한 크림치즈의 풍미</p>
+            <p class="product__price is-sale"><b class="rate">8%</b><b>7,800원</b><del>8,500원</del></p>
+          </div>
+        </a>
+
+        <!-- 아래는 카테고리 탭 선택 시 노출 (03 메뉴 페이지 상품 데이터) -->
+        <a href="html/product.html?id=chestnut-bread" class="product" data-category="bread">
+          <div class="product__img"><img src="images/밤_식빵.png" alt="밤 식빵"></div>
+          <span class="badge">시즌 한정</span>
+          <div class="product__info">
+            <h3 class="product__name">밤 식빵</h3>
+            <p class="product__desc">달콤한 보늬밤을 듬뿍 넣은 겨울 식빵</p>
+            <p class="product__price"><b>7,500원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=wheat-campagne" class="product" data-category="bread">
+          <div class="product__img"><img src="images/통밀깜빠뉴.png" alt="통밀 깜빠뉴"></div>
+          <div class="product__info">
+            <h3 class="product__name">통밀 깜빠뉴</h3>
+            <p class="product__desc">천연 발효종으로 구운 고소한 시골빵</p>
+            <p class="product__price"><b>8,000원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=baguette" class="product" data-category="bread">
+          <div class="product__img"><img src="images/전통바게트.png" alt="전통 바게트"></div>
+          <div class="product__info">
+            <h3 class="product__name">전통 바게트</h3>
+            <p class="product__desc">겉은 바삭, 속은 쫄깃한 프랑스식 바게트</p>
+            <p class="product__price"><b>4,000원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=pain-au-chocolat" class="product" data-category="pastry">
+          <div class="product__img"><img src="images/뺑오쇼콜라.png" alt="뺑오쇼콜라"></div>
+          <span class="badge">NEW</span>
+          <div class="product__info">
+            <h3 class="product__name">뺑오쇼콜라</h3>
+            <p class="product__desc">진한 다크 초콜릿을 품은 페이스트리</p>
+            <p class="product__price"><b>4,500원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=anbutter" class="product" data-category="pastry">
+          <div class="product__img"><img src="images/앙버터.png" alt="앙버터"></div>
+          <div class="product__info">
+            <h3 class="product__name">앙버터</h3>
+            <p class="product__desc">팥앙금과 고메 버터를 넣은 바게트</p>
+            <p class="product__price"><b>4,800원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=strawberry-cake" class="product" data-category="cake">
+          <div class="product__img product__img--empty"><span>IMAGE</span></div>
+          <span class="badge">시즌 한정</span>
+          <div class="product__info">
+            <h3 class="product__name">딸기 생크림 케이크</h3>
+            <p class="product__desc">제철 딸기를 가득 올린 홀케이크 (1호)</p>
+            <p class="product__price"><b>38,000원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=financier" class="product" data-category="baked">
+          <div class="product__img"><img src="images/휘낭시에.png" alt="휘낭시에"></div>
+          <div class="product__info">
+            <h3 class="product__name">휘낭시에</h3>
+            <p class="product__desc">태운 버터로 구운 진한 구움과자</p>
+            <p class="product__price"><b>2,800원</b></p>
+          </div>
+        </a>
+        <a href="html/product.html?id=gift-set" class="product" data-category="baked">
+          <div class="product__img"><img src="images/구움과자선물세트.png" alt="구움과자 선물세트"></div>
+          <div class="product__info">
+            <h3 class="product__name">구움과자 선물세트</h3>
+            <p class="product__desc">휘낭시에·마들렌·쿠키 12구 세트</p>
+            <p class="product__price"><b>24,000원</b></p>
+          </div>
+        </a>
+      </div>
+
+      <a href="html/menu.html" class="btn btn--outline">전체 메뉴 보기</a>
+    </section>
+
+    <!-- ===== Category ===== -->
+    <section class="category">
+      <div class="section-title">
+        <p class="eyebrow">CATEGORY</p>
+        <h2 class="title-40">마음에 맞는 빵을 골라보세요</h2>
+      </div>
+      <div class="category__row">
+        <a href="html/menu.html?cat=bread" class="cat-card">
+          <div class="cat-card__img"><img src="images/카테고리_식빵_바게트.png" alt="식빵과 바게트"></div>
+          <div class="cat-card__text">
+            <h3>식빵 · 바게트</h3>
+            <p>매일 아침 식탁에 오르는<br>담백하고 든든한 식사빵</p>
+            <span class="more">바로가기&nbsp; →</span>
+          </div>
+        </a>
+        <a href="html/menu.html?cat=pastry" class="cat-card">
+          <div class="cat-card__img"><img src="images/카테고리_페이스트리_구움과자.png" alt="페이스트리와 구움과자"></div>
+          <div class="cat-card__text">
+            <h3>페이스트리 · 구움과자</h3>
+            <p>버터 향 가득, 커피와 함께<br>즐기기 좋은 디저트</p>
+            <span class="more">바로가기&nbsp; →</span>
+          </div>
+        </a>
+        <a href="html/menu.html?cat=cake" class="cat-card">
+          <div class="cat-card__img"><img src="images/카테고리_케이크_선물세트.png" alt="케이크와 선물세트"></div>
+          <div class="cat-card__text">
+            <h3>케이크 · 선물세트</h3>
+            <p>감사의 마음을 담아<br>소중한 사람에게 전하는 선물</p>
+            <span class="more">바로가기&nbsp; →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Our Values ===== -->
+    <section class="values">
+      <div class="section-title">
+        <p class="eyebrow">OUR PROMISE</p>
+        <h2 class="title-44">노릇노릇이 지키는 세 가지</h2>
+      </div>
+      <div class="values__row">
+        <div class="value">
+          <p class="value__num">01</p>
+          <h3 class="value__title">천연 발효</h3>
+          <p class="value__desc">이스트 대신 직접 키운 천연 발효종으로 48시간 숙성해 속이 편안한 빵을 만듭니다.</p>
+        </div>
+        <div class="value">
+          <p class="value__num">02</p>
+          <h3 class="value__title">매일 새벽 굽기</h3>
+          <p class="value__desc">새벽 4시부터 반죽을 시작해, 매장 문을 여는 순간 가장 따뜻한 빵을 준비합니다.</p>
+        </div>
+        <div class="value">
+          <p class="value__num">03</p>
+          <h3 class="value__title">좋은 재료</h3>
+          <p class="value__desc">국산 밀, 동물성 버터, 무농약 과일 등 직접 확인한 재료만 사용합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section class="gallery">
+      <div class="section-head">
+        <div class="section-title">
+          <p class="eyebrow">INSTAGRAM</p>
+          <h2 class="title-44">@noroot.bakery</h2>
+          <p class="section-desc">오늘 구운 빵과 매장의 소식을 인스타그램에서 확인하세요.</p>
+        </div>
+        <a href="#" class="btn btn--outline">팔로우하기</a>
+      </div>
+      <div class="gallery__grid">
+        <a href="#" class="gallery__item"><img src="images/갤러리_딸기케이크_겨울.png" alt="겨울 딸기 케이크"></a>
+        <a href="#" class="gallery__item"><img src="images/갤러리_구움과자_플레이트.png" alt="구움과자 플레이트"></a>
+        <a href="#" class="gallery__item"><img src="images/갤러리_소시지빵_아이스커피.png" alt="소시지빵과 아이스커피"></a>
+        <a href="#" class="gallery__item"><img src="images/갤러리_소금빵_라떼.png" alt="소금빵과 라떼"></a>
+      </div>
+    </section>
+
+    <!-- ===== Stores ===== -->
+    <section class="stores" id="stores">
+      <div class="section-head">
+        <div class="section-title">
+          <p class="eyebrow">STORES</p>
+          <h2 class="title-40">가까운 매장을 찾아보세요</h2>
+        </div>
+        <a href="html/stores.html#all" class="btn btn--outline">전체 매장 보기</a>
+      </div>
+      <div class="store-row">
+        <article class="store">
+          <div class="store__img"><img src="images/매장_본점.png" alt="노릇노릇 본점 외관"></div>
+          <div class="store__body">
+            <h3 class="store__name">노릇노릇 본점</h3>
+            <dl class="store__info">
+              <div><dt>주소</dt><dd>○○시 ○○구 ○○로 00, 1층</dd></div>
+              <div><dt>영업</dt><dd>화–일 08:00 – 20:00</dd></div>
+              <div><dt>전화</dt><dd>000-0000-0000</dd></div>
+            </dl>
+            <a href="html/stores.html" class="btn btn--outline">매장 위치보기</a>
+          </div>
+        </article>
+        <article class="store">
+          <div class="store__img"><img src="images/매장_2호점.png" alt="노릇노릇 2호점 외관"></div>
+          <div class="store__body">
+            <h3 class="store__name">노릇노릇 2호점</h3>
+            <dl class="store__info">
+              <div><dt>주소</dt><dd>○○시 ○○구 ○○길 00</dd></div>
+              <div><dt>영업</dt><dd>매일 09:00 – 21:00</dd></div>
+              <div><dt>전화</dt><dd>000-0000-0001</dd></div>
+            </dl>
+            <a href="html/store2.html" class="btn btn--outline">매장 위치보기</a>
+          </div>
+        </article>
+        <article class="store">
+          <div class="store__img"><img src="images/매장_3호점.png" alt="노릇노릇 3호점 외관"></div>
+          <div class="store__body">
+            <h3 class="store__name">노릇노릇 3호점 (NEW)</h3>
+            <dl class="store__info">
+              <div><dt>주소</dt><dd>○○시 ○○구 ○○대로 00, 101호</dd></div>
+              <div><dt>영업</dt><dd>매일 10:00 – 21:00</dd></div>
+              <div><dt>전화</dt><dd>000-0000-0002</dd></div>
+            </dl>
+            <a href="html/store3.html" class="btn btn--outline">매장 위치보기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta" id="reserve">
+      <div class="cta__box">
+        <div class="cta__text">
+          <h2>갓 구운 빵, 미리 예약하세요</h2>
+          <p>케이크와 대량 주문은 3일 전까지 예약하시면 원하는 시간에 준비해 드립니다.</p>
+        </div>
+        <a href="html/reservation.html" class="btn btn--light">예약 주문하기</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <!-- ===== Main Popup ===== -->
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-label="이벤트 안내" hidden>
+    <div class="popup__dim" data-popup-close></div>
+    <div class="popup__box">
+      <div class="popup__screen">
+        <!-- 슬라이드를 추가하려면 아래 .popup__slide 를 복제하세요 -->
+        <div class="popup__track" id="popupTrack">
+          <a href="html/reservation.html" class="popup__slide">
+            <img src="images/팝업_겨울특가케이크.png" alt="겨울 특가 케이크 페스티벌 - 12월 한 달, 홀케이크 예약 시 최대 20% 할인">
+          </a>
+        </div>
+        <div class="popup__dots" id="popupDots"></div>
+      </div>
+      <div class="popup__bar">
+        <button type="button" id="popupToday">오늘 하루 보지 않기</button>
+        <button type="button" data-popup-close>닫기</button>
+      </div>
+      <button type="button" class="popup__btn popup__close" data-popup-close aria-label="팝업 닫기"><img src="images/icons/close.svg" width="18" height="18" alt=""></button>
+      <button type="button" class="popup__btn popup__prev" id="popupPrev" aria-label="이전"><img src="images/icons/prev.svg" width="18" height="18" alt=""></button>
+      <button type="button" class="popup__btn popup__next" id="popupNext" aria-label="다음"><img src="images/icons/next.svg" width="18" height="18" alt=""></button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

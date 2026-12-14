@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 | 노릇노릇 NOROOT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="login">
+  <div id="siteHeader"></div>
+
+  <main class="auth">
+    <form class="auth-card" id="loginForm" novalidate>
+      <div class="auth-card__head">
+        <p class="eyebrow">NOROOT</p>
+        <h1>로그인</h1>
+        <p>노릇노릇 회원이 되어 예약 주문과 혜택을 받아보세요</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">이메일</label>
+        <input class="input" id="email" type="email" placeholder="example@noroot.kr" autocomplete="username">
+        <p class="field__msg"></p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="password">비밀번호</label>
+        <input class="input" id="password" type="password" placeholder="비밀번호를 입력해 주세요" autocomplete="current-password">
+        <p class="field__msg"></p>
+      </div>
+
+      <div class="auth-options">
+        <label class="check">
+          <input type="checkbox" id="keep" checked>
+          <span class="check__box" aria-hidden="true"></span>
+          <span>로그인 상태 유지</span>
+        </label>
+        <p class="auth-options__links"><a href="find-id.html">아이디 찾기</a>  ·  <a href="find-password.html">비밀번호 찾기</a></p>
+      </div>
+
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button type="submit" class="btn btn--primary btn--block">로그인</button>
+
+      <p class="auth-divider">또는</p>
+      <button type="button" class="btn btn--social btn--block" data-social="카카오">카카오로 시작하기</button>
+      <button type="button" class="btn btn--social btn--block" data-social="네이버">네이버로 시작하기</button>
+      <button type="button" class="btn btn--social btn--block" data-social="Apple">Apple로 시작하기</button>
+
+      <p class="auth-card__foot"><span>아직 회원이 아니신가요?</span><a href="signup.html">회원가입</a></p>
+      <p class="auth-demo">시연용 계정 · <b>hello@noroot.kr</b> / <b>noroot1234!</b></p>
+    </form>
+
+    <a class="auth__guest" href="order-lookup.html">비회원 주문조회  →</a>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/login.js"></script>
+</body>
+</html>

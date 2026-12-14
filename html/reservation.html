@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예약 주문 | 노릇노릇 NOROOT</title>
+  <meta name="description" content="원하는 날짜와 시간에 갓 구운 빵을 준비해 드립니다">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="reserve">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  예약 주문</p>
+      <h1>예약 주문</h1>
+      <p class="page-title__desc">원하는 날짜와 시간에 갓 구운 빵을 준비해 드립니다</p>
+    </section>
+
+    <!-- Steps -->
+    <div class="steps-wrap">
+      <ol class="steps" id="steps">
+        <li data-step="1"><span class="steps__num">1</span>상품 선택</li>
+        <li data-step="2"><span class="steps__num">2</span>날짜 · 시간</li>
+        <li data-step="3"><span class="steps__num">3</span>정보 입력</li>
+        <li data-step="4"><span class="steps__num">4</span>예약 완료</li>
+      </ol>
+    </div>
+
+    <form class="rsv" id="rsvForm" novalidate>
+      <div class="rsv__form">
+        <!-- 01 픽업 매장 -->
+        <fieldset class="rsv-block">
+          <legend class="rsv-block__title"><b>01</b>픽업 매장</legend>
+          <div class="store-options" id="storeOptions"></div>
+        </fieldset>
+
+        <!-- 02 상품 선택 -->
+        <fieldset class="rsv-block">
+          <legend class="rsv-block__title"><b>02</b>상품 선택<small>케이크·대량 주문은 3일 전까지</small></legend>
+          <ul class="rsv-items" id="rsvItems"></ul>
+          <div class="add-more">
+            <button type="button" class="add-more__btn" id="addMoreBtn" aria-expanded="false" aria-controls="addMoreList">+&nbsp; 다른 상품 더 담기</button>
+            <ul class="add-more__list" id="addMoreList" hidden></ul>
+          </div>
+          <p class="field__msg rsv-msg" id="itemsMsg"></p>
+        </fieldset>
+
+        <!-- 03 픽업 날짜 -->
+        <fieldset class="rsv-block">
+          <legend class="rsv-block__title"><b>03</b>픽업 날짜<small id="dateHint">월요일 휴무 · 당일 예약 불가</small></legend>
+          <div class="calendar">
+            <div class="calendar__head">
+              <strong id="calTitle"></strong>
+              <div class="calendar__nav">
+                <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+                <button type="button" id="calNext" aria-label="다음 달">›</button>
+              </div>
+            </div>
+            <div class="calendar__week calendar__week--head" aria-hidden="true">
+              <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+            </div>
+            <div class="calendar__days" id="calDays" role="grid" aria-labelledby="calTitle"></div>
+          </div>
+          <p class="field__msg rsv-msg" id="dateMsg"></p>
+        </fieldset>
+
+        <!-- 04 픽업 시간 -->
+        <fieldset class="rsv-block">
+          <legend class="rsv-block__title"><b>04</b>픽업 시간</legend>
+          <div class="legend">
+            <span><i class="sw sw--on"></i>선택</span>
+            <span><i class="sw"></i>예약 가능</span>
+            <span><i class="sw sw--off"></i>예약 불가</span>
+          </div>
+          <div class="slots" id="slots"></div>
+          <p class="field__msg rsv-msg" id="timeMsg"></p>
+        </fieldset>
+
+        <!-- 05 주문자 정보 -->
+        <fieldset class="rsv-block">
+          <legend class="rsv-block__title"><b>05</b>주문자 정보</legend>
+          <div class="field__row">
+            <div class="field">
+              <label class="field__label" for="rName">이름 <span class="req">*</span></label>
+              <input class="input" id="rName" name="name" placeholder="이름을 입력해 주세요" autocomplete="name">
+              <p class="field__msg"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rPhone">연락처 <span class="req">*</span></label>
+              <input class="input" id="rPhone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
+              <p class="field__msg"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rMemo">요청사항</label>
+            <textarea class="textarea" id="rMemo" name="memo" placeholder="레터링, 포장, 초 개수 등 요청사항을 입력해 주세요" maxlength="200"></textarea>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- 예약 내역 -->
+      <aside class="summary" aria-label="예약 내역">
+        <h2 class="summary__title">예약 내역</h2>
+        <div class="summary__lines" id="sumItems"></div>
+        <hr>
+        <div class="summary__line"><span>픽업 매장</span><b id="sumStore">-</b></div>
+        <div class="summary__line"><span>픽업 일시</span><b id="sumDate">-</b></div>
+        <hr>
+        <div class="summary__total"><span>총 결제 예정 금액</span><strong id="sumTotal">0원</strong></div>
+        <label class="check">
+          <input type="checkbox" id="agree">
+          <span class="check__box" aria-hidden="true"></span>
+          <span>취소·환불 규정을 확인했으며 동의합니다</span>
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">예약하기</button>
+        <p class="summary__note">결제는 매장에서 픽업 시 진행됩니다.</p>
+      </aside>
+    </form>
+
+    <!-- Policy -->
+    <section class="policy">
+      <div class="policy__box">
+        <h2>취소 및 환불 안내</h2>
+        <ul>
+          <li>· 일반 상품은 픽업 1일 전 18:00까지 예약 및 취소가 가능합니다.</li>
+          <li>· 케이크 및 대량 주문(20개 이상)은 픽업 3일 전까지 예약해 주세요.</li>
+          <li>· 픽업 당일 취소 및 노쇼 시 이후 예약 이용이 제한될 수 있습니다.</li>
+          <li>· 예약 시간으로부터 1시간이 지나면 상품 품질 유지를 위해 폐기될 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/reservation.js"></script>
+</body>
+</html>

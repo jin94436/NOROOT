@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1:1 문의 | 노릇노릇 NOROOT</title>
+  <meta name="description" content="주문, 예약, 단체 주문 등 궁금한 점을 남겨주세요">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="notice">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  <a href="notice.html">공지사항</a>  /  1:1 문의</p>
+      <h1>1:1 문의</h1>
+      <p class="page-title__desc">주문, 예약, 단체 주문 등 궁금한 점을 남겨주세요</p>
+    </section>
+    <nav class="sub-tabs" aria-label="고객센터 메뉴">
+      <a href="notice.html">공지사항</a>
+      <a href="event.html">이벤트</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="inquiry.html" class="is-active" aria-current="page">1:1 문의</a>
+    </nav>
+
+    <section class="inquiry">
+      <form class="inquiry__form" id="inquiryForm" novalidate>
+        <div class="field">
+          <label class="field__label" for="qType">문의 유형</label>
+          <select class="select" id="qType" name="type">
+            <option>주문 · 예약 문의</option>
+            <option>픽업 문의</option>
+            <option>제품 · 알레르기 문의</option>
+            <option>단체 주문 · 답례품 문의</option>
+            <option>매장 이용 문의</option>
+            <option>기타 문의</option>
+          </select>
+        </div>
+        <div class="field__row field__row--split">
+          <div class="field">
+            <label class="field__label" for="qName">이름 <span class="req">*</span></label>
+            <input class="input" id="qName" name="name" placeholder="이름을 입력해 주세요" autocomplete="name" data-rule="required" data-msg="이름을 입력해 주세요">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="qPhone">연락처 <span class="req">*</span></label>
+            <input class="input" id="qPhone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" data-rule="phone" data-msg="연락처를 정확히 입력해 주세요 (예: 010-1234-5678)">
+            <p class="field__msg"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="qEmail">이메일 <span class="req">*</span></label>
+          <input class="input" id="qEmail" name="email" type="email" placeholder="답변 받을 이메일을 입력해 주세요" autocomplete="email" data-rule="email" data-msg="이메일 형식이 올바르지 않아요">
+          <p class="field__msg"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="qTitle">제목 <span class="req">*</span></label>
+          <input class="input" id="qTitle" name="title" placeholder="제목을 입력해 주세요" maxlength="60" data-rule="required" data-msg="제목을 입력해 주세요">
+          <p class="field__msg"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="qBody">내용 <span class="req">*</span></label>
+          <textarea class="textarea" id="qBody" name="body" placeholder="문의 내용을 자세히 적어주시면 더 정확하게 답변드릴 수 있어요." maxlength="1000" data-rule="required" data-msg="문의 내용을 입력해 주세요"></textarea>
+          <p class="field__msg"></p>
+        </div>
+        <div class="field">
+          <span class="field__label">파일 첨부</span>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="qFiles" accept="image/*,.pdf" multiple class="sr-only">
+            <span>＋&nbsp; 이미지 또는 PDF 첨부 (최대 3개, 10MB 이하)</span>
+          </label>
+          <ul class="file-list" id="fileList"></ul>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="qAgree">
+          <span class="check__box" aria-hidden="true"></span>
+          <span>[필수] 개인정보 수집 및 이용에 동의합니다</span>
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">문의 등록하기</button>
+      </form>
+
+      <aside class="inquiry__side">
+        <div class="call-card">
+          <p class="call-card__label">전화 상담</p>
+          <a href="tel:000-0000-0000" class="call-card__tel">000-0000-0000</a>
+          <p>화–일 09:00 – 18:00<br>점심 12:30 – 13:30 · 월요일 휴무</p>
+        </div>
+        <div class="my-inquiries">
+          <h2>내 문의 내역</h2>
+          <ul id="myInquiries"></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/inquiry.js"></script>
+</body>
+</html>

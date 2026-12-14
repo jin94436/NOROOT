@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메뉴 | 노릇노릇 NOROOT</title>
+  <meta name="description" content="매일 새벽 굽는 노릇노릇의 모든 빵을 만나보세요">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="menu">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-title">
+      <p class="page-title__crumb"><a href="../index.html">HOME</a>  /  메뉴</p>
+      <h1>메뉴</h1>
+      <p class="page-title__desc">매일 새벽 굽는 노릇노릇의 모든 빵을 만나보세요</p>
+    </section>
+    <!-- 카테고리 탭: js/pages/menu.js 가 채웁니다 -->
+    <nav class="sub-tabs" id="catTabs" aria-label="메뉴 카테고리"></nav>
+
+    <!-- Season Banner -->
+    <section class="season-banner">
+      <div class="season-banner__box">
+        <div class="season-banner__text">
+          <p class="eyebrow eyebrow--light">WINTER SEASON</p>
+          <h2 class="title-36">겨울에만 만나는<br>시즌 한정 메뉴</h2>
+          <p>슈톨렌, 밤 식빵, 딸기 생크림 케이크 등 12월 한정 메뉴를 예약 주문으로 만나보세요.</p>
+          <a href="reservation.html" class="btn btn--light">시즌 메뉴 예약하기</a>
+        </div>
+        <div class="season-banner__img"><img class="cover" src="../images/메뉴_시즌배너_딸기케이크.png" alt="딸기 생크림 케이크"></div>
+      </div>
+    </section>
+
+    <!-- Product List -->
+    <section class="product-list" id="productList" aria-live="polite">
+      <div class="toolbar">
+        <p class="toolbar__count">총 <b id="totalCount">0</b> 개의 상품</p>
+        <div class="sort" id="sort" role="group" aria-label="정렬">
+          <button type="button" data-sort="recommend" class="is-active">추천순</button>
+          <button type="button" data-sort="new">신상품순</button>
+          <button type="button" data-sort="low">낮은 가격순</button>
+          <button type="button" data-sort="high">높은 가격순</button>
+        </div>
+      </div>
+      <div class="product-grid" id="grid"></div>
+      <div id="loading"></div>
+      <nav class="pagination" id="pagination" aria-label="페이지"></nav>
+    </section>
+
+    <!-- Product Notice -->
+    <section class="product-notice">
+      <div class="notice-box">
+        <h2>제품 안내</h2>
+        <ul>
+          <li>· 모든 제품은 당일 생산 · 당일 판매를 원칙으로 합니다.</li>
+          <li>· 제품 사진은 실제와 다를 수 있으며, 재료 수급에 따라 일부 메뉴가 조기 품절될 수 있습니다.</li>
+          <li>· 밀, 우유, 계란, 대두, 견과류 등 알레르기 유발 성분은 매장 및 상품 상세 페이지에서 확인해 주세요.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/menu.js"></script>
+</body>
+</html>

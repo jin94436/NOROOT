@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>검색 | 노릇노릇 NOROOT</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body data-nav="search">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="search-head">
+      <form class="search-bar" id="searchForm" role="search" action="search.html">
+        <label class="sr-only" for="q">검색어</label>
+        <input id="q" name="q" type="search" placeholder="메뉴, 공지, 이벤트를 검색해 보세요" autocomplete="off" maxlength="40">
+        <button type="submit">검색</button>
+      </form>
+      <div class="keywords-row" id="popularKeywords">
+        <b>인기 검색어</b>
+        <a href="search.html?q=소금빵"># 소금빵</a>
+        <a href="search.html?q=바스크 치즈케이크"># 바스크 치즈케이크</a>
+        <a href="search.html?q=크리스마스 케이크"># 크리스마스 케이크</a>
+        <a href="search.html?q=밤 식빵"># 밤 식빵</a>
+      </div>
+    </section>
+
+    <div id="searchResult" aria-live="polite"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pages/search.js"></script>
+</body>
+</html>
